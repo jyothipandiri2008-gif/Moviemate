@@ -1,0 +1,115 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #151515;
+    color: white;
+    text-align: center;
+}
+
+header {
+    background-color: #e50914;
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+h2 {
+    color: #ff4444;
+    margin: 25px 0 15px;
+}
+
+p {
+    margin: 12px;
+    font-size: 16px;
+}
+
+.movie {
+    background-color: #292929;
+    margin: 20px auto;
+    padding: 25px;
+    width: 85%;
+    max-width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.movie h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin: 10px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #b20710;
+}
+
+select {
+    padding: 12px;
+    margin: 15px;
+    border-radius: 6px;
+    background-color: #292929;
+    color: white;
+    border: 1px solid #e50914;
+}
+
+.seats {
+    display: grid;
+    grid-template-columns: repeat(5, 45px);
+    justify-content: center;
+    gap: 12px;
+    margin: 25px;
+}
+
+.seat {
+    background-color: #555555;
+    padding: 12px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.seat.selected {
+    background-color: green;
+}
+
+.seat.booked {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+#total {
+    color: #00ff88;
+    margin: 20px;
+}
+
+footer {
+    background-color: #292929;
+    padding: 20px;
+    margin-top: 35px;
+    color: #cccccc;
+}
+
+@media (max-width: 600px) {
+    .movie {
+        width: 90%;
+    }
+
+    header {
+        font-size: 24px;
+    }
+}
