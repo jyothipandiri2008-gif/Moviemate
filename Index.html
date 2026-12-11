@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MovieMate - Ticket Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #151515;
+            color: white;
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background: #e50914;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        h2 {
+            color: #ff4444;
+        }
+
+        .movie {
+            background: #292929;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        button {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        select {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+        }
+
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(5, 45px);
+            justify-content: center;
+            gap: 10px;
+            margin: 20px;
+        }
+
+        .seat {
+            background: #555;
+            padding: 12px 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .selected {
+            background: green;
+        }
+
+        .booked {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        footer {
+            background: #292929;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🎬 MovieMate</header>
+
+<h2>Welcome to MovieMate</h2>
+<p>Book Your Favourite Movie Tickets Online!</p>
+
+<h2>Available Movies</h2>
+
+<div class="movie">
+    <h3>Pushpa 2</h3>
+    <p>Action | Drama</p>
+    <button onclick="chooseMovie('Pushpa 2')">
+        Book Now
+    </button>
+</div>
+
+<div class="movie">
+    <h3>RRR</h3>
+    <p>Action | Adventure</p>
+    <button onclick="chooseMovie('RRR')">
+        Book Now
+    </button>
+</div>
+
+<div class="movie">
+    <h3>Baahubali</h3>
+    <p>Action | Fantasy</p>
+    <button onclick="chooseMovie('Baahubali')">
+        Book Now
+    </button>
+</div>
+
+<h2>Ticket Booking</h2>
+
+<p id="movieName">Select a movie first</p>
+
+<label>Select Show Time:</label>
+<br>
+
+<select id="time">
+    <option>10:00 AM</option>
+    <option>2:00 PM</option>
+    <option>6:00 PM</option>
+    <option>9:00 PM</option>
+</select>
+
+<h3>Select Your Seats</h3>
+
+<div class="seats" id="seats"></div>
+
+<p>Ticket Price: ₹150 per seat</p>
+
+<h3 id="total">Total: ₹0</h3>
+
+<button onclick="bookTickets()">
+    Confirm Booking
+</button>
+
+<footer>
+    © 2026 MovieMate | Movie Ticket Booking System
+</footer>
+
+<script>
+    let movie = "";
+    let selectedSeats = [];
+
+    const seatArea = document.getElementById("seats");
+
+    for (let i = 1; i <= 20; i++) {
+        let seat = document.createElement("div");
+        seat.className = "seat";
+        seat.innerText = i;
+
+        seat.onclick = function() {
+            if (seat.classList.contains("selected")) {
+                seat.classList.remove("selected");
+                selectedSeats = selectedSeats.filter(
+                    s => s !== i
+                );
+            } else {
+                seat.classList.add("selected");
+                selectedSeats.push(i);
+            }
+
+            document.getElementById("total").innerText =
+                "Total: ₹" + (selectedSeats.length * 150);
+        };
+
+        seatArea.appendChild(seat);
+    }
+
+    function chooseMovie(name) {
+        movie = name;
+        document.getElementById("movieName").innerText =
+            "Selected Movie: " + movie;
+
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: "smooth"
+        });
+    }
+
+    function bookTickets() {
+        if (movie === "") {
+            alert("Please select a movie!");
+            return;
+        }
+
+        if (selectedSeats.length === 0) {
+            alert("Please select your seats!");
+            return;
+        }
+
+        let time = document.getElementById("time").value;
+
+        alert(
+            "Booking Successful!\n" +
+            "Movie: " + movie +
+            "\nTime: " + time +
+            "\nSeats: " + selectedSeats.join(", ") +
+            "\nTotal: ₹" + (selectedSeats.length * 150)
+        );
+    }
+</script>
+
+</body>
+</html>
