@@ -1,1 +1,93 @@
 
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmation - MovieMate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .card {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 25px;
+            background: #263449;
+            border-radius: 18px;
+        }
+
+        h1 {
+            color: #4ade80;
+        }
+
+        .details {
+            background: #172235;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            line-height: 2;
+        }
+
+        button {
+            background: #e63946;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>✓ Booking Confirmed!</h1>
+
+    <h2>🎬 MovieMate</h2>
+
+    <p>Your tickets are successfully booked!</p>
+
+    <div class="details">
+        <p>Movie Name: <b id="movie">-</b></p>
+        <p>Number of Seats: <b id="seats">-</b></p>
+        <p>Total Amount: ₹<b id="amount">-</b></p>
+    </div>
+
+    <h3>Thank You!</h3>
+    <p>Enjoy Your Movie 🍿</p>
+
+    <button onclick="window.location.href='index.html'">
+        Back to Home
+    </button>
+
+</div>
+
+<script>
+const booking = localStorage.getItem("movieBooking");
+
+if (booking) {
+    const data = JSON.parse(booking);
+
+    document.getElementById("movie").textContent = data.movie;
+    document.getElementById("seats").textContent = data.seats;
+    document.getElementById("amount").textContent = data.amount;
+} else {
+    document.querySelector(".card").innerHTML =
+        "<h1>No Booking Found!</h1>" +
+        "<button onclick=\"location.href='index.html'\">Go Home</button>";
+}
+</script>
+
+</body>
+</html>
