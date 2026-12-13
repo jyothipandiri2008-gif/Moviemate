@@ -74,22 +74,32 @@
 
 </div>
 
+
 <script>
 const booking = localStorage.getItem("movieBooking");
 
 if (booking) {
     const data = JSON.parse(booking);
 
-    document.getElementById("movie").textContent = data.movie;
-    document.getElementById("time").textContent = data.time;
-    document.getElementById("seats").textContent = data.seats;
-    document.getElementById("amount").textContent = data.amount;
+    document.getElementById("movie").textContent =
+        data.movie || "Not Available";
+
+    document.getElementById("time").textContent =
+        data.time || "Not Available";
+
+    document.getElementById("seats").textContent =
+        data.seats || "Not Available";
+
+    document.getElementById("amount").textContent =
+        data.amount || "Not Available";
+
 } else {
     document.querySelector(".card").innerHTML =
         "<h1>No Booking Found!</h1>" +
         "<button onclick=\"location.href='index.html'\">Go Home</button>";
 }
 </script>
+    
 
 </body>
 </html>
