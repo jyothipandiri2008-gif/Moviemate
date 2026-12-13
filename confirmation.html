@@ -81,6 +81,7 @@ if (booking) {
     const data = JSON.parse(booking);
 
     document.getElementById("movie").textContent = data.movie;
+    document.getElementById("time").textContent = data.time;
     document.getElementById("seats").textContent = data.seats;
     document.getElementById("amount").textContent = data.amount;
 } else {
