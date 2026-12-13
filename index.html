@@ -156,34 +156,36 @@
 </footer>
 
 <script>
-    let movie = "";
-    let selectedSeats = [];
 
-    const seatArea = document.getElementById("seats");
+let movie = "";
+let selectedSeats = [];
 
-    for (let i = 1; i <= 20; i++) {
-        let seat = document.createElement("div");
-        seat.className = "seat";
-        seat.innerText = i;
+const seatArea = document.getElementById("seats");
 
-        seat.onclick = function() {
-            if (seat.classList.contains("selected")) {
-                seat.classList.remove("selected");
-                selectedSeats = selectedSeats.filter(
-                    s => s !== i
-                );
-            } else {
-                seat.classList.add("selected");
-                selectedSeats.push(i);
-            }
+for (let i = 1; i <= 20; i++) {
+    let seat = document.createElement("button");
 
-            document.getElementById("total").innerText =
-                "Total: ₹" + (selectedSeats.length * 150);
-        };
+    seat.className = "seat";
+    seat.innerText = i;
+    seat.type = "button";
 
-        seatArea.appendChild(seat);
-    }
+    seat.onclick = function() {
 
+        selectedSeats = [i];
+
+        document.querySelectorAll(".seat").forEach(s => {
+            s.classList.remove("selected");
+        });
+
+        seat.classList.add("selected");
+
+        document.getElementById("total").innerText =
+            "Total: ₹150";
+    };
+
+    seatArea.appendChild(seat);
+}
+    
     function chooseMovie(name) {
         movie = name;
         document.getElementById("movieName").innerText =
