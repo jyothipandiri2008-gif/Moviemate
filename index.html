@@ -195,27 +195,35 @@
         });
     }
 
-    function bookTickets() {
-        if (movie === "") {
-            alert("Please select a movie!");
-            return;
-        }
-
-        if (selectedSeats.length === 0) {
-            alert("Please select your seats!");
-            return;
-        }
-
-        let time = document.getElementById("time").value;
-
-        alert(
-            "Booking Successful!\n" +
-            "Movie: " + movie +
-            "\nTime: " + time +
-            "\nSeats: " + selectedSeats.join(", ") +
-            "\nTotal: ₹" + (selectedSeats.length * 150)
-        );
+function bookTickets() {
+    if (movie === "") {
+        alert("Please select a movie!");
+        return;
     }
+
+    if (selectedSeats.length === 0) {
+        alert("Please select your seats!");
+        return;
+    }
+
+    let time = document.getElementById("time").value;
+
+    let booking = {
+        movie: movie,
+        time: time,
+        seats: selectedSeats,
+        amount: selectedSeats.length * 150
+    };
+
+    localStorage.setItem(
+        "movieBooking",
+        JSON.stringify(booking)
+    );
+
+    window.location.href = "confirmation.html";
+}
+    
+    
 </script>
         <script src="script.js"></script>
         <script type="module">
