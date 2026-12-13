@@ -242,102 +242,10 @@
   const analytics = getAnalytics(app);
         </script>
     
-<!DOCTYPE html>
-<html>
-<head>
-    <title>MovieMate - Ticket Booking</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial;
-            background: #101827;
-            color: white;
-            text-align: center;
-        }
-        header {
-            background: #e63946;
-            padding: 20px;
-            font-size: 26px;
-            font-weight: bold;
-        }
-        .movie {
-            background: #263449;
-            margin: 25px auto;
-            padding: 25px;
-            width: 80%;
-            max-width: 350px;
-            border-radius: 15px;
-        }
-        button {
-            background: #e63946;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #ff5964;
-        }
-        select {
-            padding: 10px;
-            margin: 15px;
-            border-radius: 5px;
-        }
-    </style>
-</head>
 
-<body>
 
-<header>🎬 MovieMate</header>
 
-<h2>Welcome to MovieMate</h2>
-<p>Book Your Favourite Movie Tickets</p>
-
-<div class="movie">
-    <h2>Pushpa 2</h2>
-    <p>Price: ₹200 per seat</p>
-
-    <label>Select Seats:</label><br>
-
-    <select id="seats">
-        <option value="1">1 Seat</option>
-        <option value="2">2 Seats</option>
-        <option value="3">3 Seats</option>
-        <option value="4">4 Seats</option>
-        <option value="5">5 Seats</option>
-    </select>
-
-    <br><br>
-
-    <button onclick="bookMovie()">Book Now</button>
-</div>
-
-<script>
-function bookMovie() {
-    let seats = document.getElementById("seats").value;
-    let movie = "Pushpa 2";
-    let amount = seats * 200;
-
-    let booking = {
-        movie: movie,
-        seats: seats,
-        amount: amount
-    };
-
-    localStorage.setItem(
-        "movieBooking",
-        JSON.stringify(booking)
-    );
-
-    window.location.href = "confirmation.html";
-}
-</script>
-
-</body>
-</html>   
+ 
     
 </body>
 </html>
