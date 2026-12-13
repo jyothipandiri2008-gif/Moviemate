@@ -252,7 +252,26 @@ function bookTickets() {
     
 
 
+<script>
+let selectedSeat = null;
 
+function selectSeat(button) {
+    let seats = document.querySelectorAll(".seat");
+
+    seats.forEach(seat => {
+        seat.style.backgroundColor = "#ffffff";
+        seat.style.color = "#000000";
+    });
+
+    button.style.backgroundColor = "#22c55e";
+    button.style.color = "#ffffff";
+
+    selectedSeat = button.textContent;
+}
+</script>
+
+</body>
+</html>
  
     
 </body>
