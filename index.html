@@ -180,7 +180,7 @@ for (let i = 1; i <= 20; i++) {
         seat.classList.add("selected");
 
         document.getElementById("total").innerText =
-            "Total: ₹150";
+            "Total: ₹" + (selectedSeats.length * 100);
     };
 
     seatArea.appendChild(seat);
