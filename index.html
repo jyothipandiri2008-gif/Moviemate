@@ -2,82 +2,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Moviemate - Ticket Booking</title>
+    <title>MovieMate - Ticket Booking</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #151515;
-            color: white;
-            margin: 0;
-            text-align: center;
-        }
-
-        header {
-            background: #e50914;
-            padding: 20px;
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        h2 {
-            color: #ff4444;
-        }
-
-        .movie {
-            background: #292929;
-            margin: 15px;
-            padding: 20px;
-            border-radius: 12px;
-        }
-
-        button {
-            background: #e50914;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            margin: 8px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        select {
-            padding: 10px;
-            margin: 10px;
-            border-radius: 5px;
-        }
-
-        .seats {
-            display: grid;
-            grid-template-columns: repeat(5, 45px);
-            justify-content: center;
-            gap: 10px;
-            margin: 20px;
-        }
-
-        .seat {
-            background: #555;
-            padding: 12px 5px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .selected {
-            background: green;
-        }
-
-        .booked {
-            background: #999;
-            cursor: not-allowed;
-        }
-
-        footer {
-            background: #292929;
-            padding: 15px;
-            margin-top: 30px;
-        }
-    </style>
 </head>
 
 <body>
@@ -92,52 +19,50 @@
 <div class="movie">
     <h3>Pushpa 2</h3>
     <p>Action | Drama</p>
-    <button onclick="chooseMovie('Pushpa 2')">
-        Book Now
-    </button>
+    <button onclick="chooseMovie('Pushpa 2')">Book Now</button>
 </div>
 
 <div class="movie">
     <h3>RRR</h3>
     <p>Action | Adventure</p>
-    <button onclick="chooseMovie('RRR')">
-        Book Now
-    </button>
+    <button onclick="chooseMovie('RRR')">Book Now</button>
 </div>
 
 <div class="movie">
     <h3>Baahubali</h3>
     <p>Action | Fantasy</p>
-    <button onclick="chooseMovie('Baahubali')">
-        Book Now
-    </button>
+    <button onclick="chooseMovie('Baahubali')">Book Now</button>
 </div>
-    
-<h2>Ticket Booking</h2>
 
-<p id="movieName">Select a movie first</p>
+<section class="booking-section" id="bookingSection">
 
-<label>Select Show Time:</label>
-<br>
+    <h2>Ticket Booking</h2>
 
-<select id="time">
-    <option>10:00 AM</option>
-    <option>2:00 PM</option>
-    <option>6:00 PM</option>
-    <option>9:00 PM</option>
-</select>
+    <p id="movieName">Please select a movie first</p>
 
-<h3>Select Your Seats</h3>
+    <label for="time">Select Show Time:</label>
+    <br>
 
-<div class="seats" id="seats"></div>
+    <select id="time">
+        <option>10:00 AM</option>
+        <option>2:00 PM</option>
+        <option>6:00 PM</option>
+        <option>9:00 PM</option>
+    </select>
 
-<p>Ticket Price: ₹100 per seat</p>
+    <h3>Select Your Seats</h3>
 
-<h3 id="total">Total: ₹100</h3>
+    <div class="seats" id="seats"></div>
 
-<button onclick="bookTickets()">
-    Confirm Booking
-</button>
+    <p>Ticket Price: ₹100 per seat</p>
+
+    <h3 id="total">Total: ₹0</h3>
+
+    <button onclick="bookTickets()">
+        Confirm Booking
+    </button>
+
+</section>
 
 <footer>
     © 2026 MovieMate | Movie Ticket Booking System
@@ -150,8 +75,11 @@ let selectedSeats = [];
 
 const seatArea = document.getElementById("seats");
 
+// Create 20 seats
+
 for (let i = 1; i <= 20; i++) {
-    let seat = document.createElement("button");
+
+    const seat = document.createElement("button");
 
     seat.className = "seat";
     seat.innerText = i;
@@ -161,37 +89,64 @@ for (let i = 1; i <= 20; i++) {
 
         if (selectedSeats.includes(i)) {
 
-    selectedSeats = selectedSeats.filter(
-        seatNumber => seatNumber !== i
-    );
+            selectedSeats = selectedSeats.filter(
+                number => number !== i
+            );
 
-    seat.classList.remove("selected");
+            seat.classList.remove("selected");
 
-} else {
+        } else {
 
-    selectedSeats.push(i);
+            selectedSeats.push(i);
 
-    seat.classList.add("selected");
-}
+            seat.classList.add("selected");
+        }
 
-document.getElementById("total").innerText =
-    "Total: ₹" + (selectedSeats.length * 100);
+        updateTotal();
+    };
 
     seatArea.appendChild(seat);
 }
-    
-    function chooseMovie(name) {
-        movie = name;
-        document.getElementById("movieName").innerText =
-            "Selected Movie: " + movie;
 
-        window.scrollTo({
-            top: document.body.scrollHeight,
-            behavior: "smooth"
-        });
-    }
+
+// Calculate ticket amount
+
+function updateTotal() {
+
+    const amount = selectedSeats.length * 100;
+
+    document.getElementById("total").innerText =
+        "Total: ₹" + amount;
+}
+
+
+// Select movie and go to booking section
+
+function chooseMovie(name) {
+
+    movie = name;
+
+    selectedSeats = [];
+
+    document.querySelectorAll(".seat").forEach(seat => {
+        seat.classList.remove("selected");
+    });
+
+    updateTotal();
+
+    document.getElementById("movieName").innerText =
+        "Selected Movie: " + movie;
+
+    document.getElementById("bookingSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// Confirm booking
 
 function bookTickets() {
+
     if (movie === "") {
         alert("Please select a movie!");
         return;
@@ -202,13 +157,13 @@ function bookTickets() {
         return;
     }
 
-    let time = document.getElementById("time").value;
+    const showTime = document.getElementById("time").value;
 
-    let booking = {
-        movie- movie,
-        time- time,
-        seats- selectedSeats,
-        amount- selectedSeats.length * 100
+    const booking = {
+        movie: movie,
+        time: showTime,
+        seats: selectedSeats,
+        amount: selectedSeats.length * 100
     };
 
     localStorage.setItem(
@@ -218,43 +173,8 @@ function bookTickets() {
 
     window.location.href = "confirmation.html";
 }
-    
-    
-</script>
-        <script src="script.js"></script>
-        <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyA9t1A_sXK_x9jjDYBgvcQaOjLC0Q8OlsY",
-    authDomain: "moviemate-5f187.firebaseapp.com",
-    projectId: "moviemate-5f187",
-    storageBucket: "moviemate-5f187.firebasestorage.app",
-    messagingSenderId: "146371180623",
-    appId: "1:146371180623:web:82578e3dcfb04ebadf123a",
-    measurementId: "G-N1SQ7DTQL0"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-        </script>
-    
-
-
-<script>
 
 </script>
 
-</body>
-</html>
- 
-    
 </body>
 </html>
