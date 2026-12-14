@@ -10,6 +10,7 @@ body {
     background-color: #151515;
     color: white;
     text-align: center;
+    padding: 0;
 }
 
 header {
@@ -40,7 +41,7 @@ p {
 }
 
 .movie h3 {
-    color: #ffffff;
+    color: white;
     margin-bottom: 10px;
 }
 
@@ -87,14 +88,32 @@ select {
     background-color: green;
 }
 
-.seat.booked {
-    background-color: gray;
-    cursor: not-allowed;
+.booking-section,
+.card {
+    background-color: #292929;
+    margin: 30px auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 15px;
 }
 
-#total {
+.details {
+    background-color: #151515;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.details b {
     color: #00ff88;
-    margin: 20px;
+}
+
+#total,
+.amount {
+    color: #00ff88;
 }
 
 footer {
