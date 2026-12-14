@@ -171,17 +171,23 @@ for (let i = 1; i <= 20; i++) {
 
     seat.onclick = function() {
 
-        selectedSeats = [i];
+        if (selectedSeats.includes(i)) {
 
-        document.querySelectorAll(".seat").forEach(s => {
-            s.classList.remove("selected");
-        });
+    selectedSeats = selectedSeats.filter(
+        seatNumber => seatNumber !== i
+    );
 
-        seat.classList.add("selected");
+    seat.classList.remove("selected");
 
-        document.getElementById("total").innerText =
-            "Total: ₹" + (selectedSeats.length * 100);
-    };
+} else {
+
+    selectedSeats.push(i);
+
+    seat.classList.add("selected");
+}
+
+document.getElementById("total").innerText =
+    "Total: ₹" + (selectedSeats.length * 100);
 
     seatArea.appendChild(seat);
 }
