@@ -6,9 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -18,8 +16,7 @@
             justify-content: center;
             align-items: center;
             padding: 25px 15px;
-            background: linear-gradient(135deg,
-                #090979, #4b0082, #e50974);
+            background: linear-gradient(135deg,#090979,#4b0082,#e50974);
             color: white;
         }
 
@@ -28,9 +25,8 @@
             max-width: 420px;
             padding: 30px 25px;
             border-radius: 22px;
-            background: rgba(20, 15, 45, 0.94);
+            background: rgba(20,15,45,0.94);
             box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.2);
         }
 
         .logo {
@@ -38,37 +34,22 @@
             font-weight: bold;
             text-align: center;
             color: #ff315a;
-            letter-spacing: 2px;
         }
 
-        .tagline {
+        .tagline,.subtitle,.login-text,.footer {
             text-align: center;
-            color: #c9b8ff;
-            font-size: 13px;
-            margin-bottom: 25px;
         }
 
-        h2 {
-            text-align: center;
-            margin-bottom: 8px;
-        }
+        .tagline { color: #c9b8ff; }
+        h2 { text-align: center; }
+        .subtitle { color: #bdb6d9; margin-bottom: 25px; }
 
-        .subtitle {
-            text-align: center;
-            color: #bdb6d9;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
-
-        .input-group {
-            margin-bottom: 16px;
-        }
+        .input-group { margin-bottom: 16px; }
 
         label {
             display: block;
             margin-bottom: 7px;
             font-size: 14px;
-            color: #e4d9ff;
         }
 
         input {
@@ -78,17 +59,7 @@
             border-radius: 10px;
             background: #211b3b;
             color: white;
-            outline: none;
             font-size: 14px;
-        }
-
-        input:focus {
-            border-color: #ff3d85;
-            box-shadow: 0 0 8px #ff3d8580;
-        }
-
-        input::placeholder {
-            color: #aaa1bd;
         }
 
         .password-box {
@@ -96,10 +67,7 @@
             gap: 7px;
         }
 
-        .password-box input {
-            flex: 1;
-            min-width: 0;
-        }
+        .password-box input { flex: 1; min-width: 0; }
 
         .show-btn {
             width: 65px;
@@ -107,7 +75,6 @@
             border-radius: 9px;
             background: #514080;
             color: white;
-            font-size: 12px;
         }
 
         .register-btn {
@@ -116,41 +83,29 @@
             margin-top: 10px;
             border: none;
             border-radius: 12px;
-            background: linear-gradient(90deg,
-                #ff315a, #ff7b39, #d633ff);
+            background: linear-gradient(90deg,#ff315a,#ff7b39,#d633ff);
             color: white;
             font-size: 16px;
             font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .register-btn:active {
-            transform: scale(0.97);
         }
 
         .login-text {
-            text-align: center;
             margin-top: 22px;
-            font-size: 14px;
             color: #c9c2dd;
         }
 
         a {
             color: #ff5caa;
             text-decoration: none;
-            font-weight: bold;
         }
 
         .message {
             text-align: center;
             margin-top: 15px;
-            font-size: 14px;
-            color: #72ffb0;
+            overflow-wrap: anywhere;
         }
 
         .footer {
-            text-align: center;
             color: #aaa1bd;
             font-size: 12px;
             margin-top: 22px;
@@ -164,9 +119,7 @@
 
     <div class="logo">🎬 MovieMate</div>
 
-    <p class="tagline">
-        Your Movies, Your Moments!
-    </p>
+    <p class="tagline">Your Movies, Your Moments!</p>
 
     <h2>Create Your Account</h2>
 
@@ -199,12 +152,10 @@
             <label>Password</label>
             <div class="password-box">
                 <input type="password" id="password"
-                placeholder="Create password" required
-                minlength="6">
+                placeholder="Create password"
+                minlength="6" required>
                 <button type="button" class="show-btn"
-                onclick="togglePassword('password',this)">
-                    Show
-                </button>
+                onclick="togglePassword('password',this)">Show</button>
             </div>
         </div>
 
@@ -214,13 +165,11 @@
                 <input type="password" id="confirmPassword"
                 placeholder="Confirm password" required>
                 <button type="button" class="show-btn"
-                onclick="togglePassword('confirmPassword',this)">
-                    Show
-                </button>
+                onclick="togglePassword('confirmPassword',this)">Show</button>
             </div>
         </div>
 
-        <button type="submit" class="register-btn">
+        <button type="submit" class="register-btn" id="registerBtn">
             ✨ Create Account
         </button>
 
@@ -240,11 +189,10 @@
 </div>
 
 <script>
-
 function togglePassword(id, button) {
     let field = document.getElementById(id);
 
-    if(field.type === "password") {
+    if (field.type === "password") {
         field.type = "text";
         button.innerText = "Hide";
     } else {
@@ -252,43 +200,102 @@ function togglePassword(id, button) {
         button.innerText = "Show";
     }
 }
+</script>
 
-document.getElementById("signupForm")
-.addEventListener("submit", function(event) {
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyA9t1A_sXK_x9jjDYBgvcQaOjLC0Q8OlsY",
+    authDomain: "moviemate-5f187.firebaseapp.com",
+    projectId: "moviemate-5f187",
+    storageBucket: "moviemate-5f187.firebasestorage.app",
+    messagingSenderId: "146371180623",
+    appId: "1:146371180623:web:82578e3dcfb04ebadf123a",
+    measurementId: "G-N1SQ7DTQL0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const form = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const registerBtn = document.getElementById("registerBtn");
+
+form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    let password =
-    document.getElementById("password").value;
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
-    let confirmPassword =
-    document.getElementById("confirmPassword").value;
-
-    let message =
-    document.getElementById("message");
-
-    if(password !== confirmPassword) {
+    if (password !== confirmPassword) {
         message.style.color = "#ff5c75";
         message.innerText = "Passwords do not match!";
         return;
     }
 
-    message.style.color = "#72ffb0";
-    message.innerText =
-    "Registration form validated successfully!";
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        message.style.color = "#ff5c75";
+        message.innerText = "Enter a valid 10 digit mobile number.";
+        return;
+    }
+
+    registerBtn.disabled = true;
+    registerBtn.innerText = "Creating Account...";
+    message.innerText = "";
+
+    try {
+
+        const userCredential =
+            await createUserWithEmailAndPassword(
+                auth, email, password
+            );
+
+        await updateProfile(userCredential.user, {
+            displayName: name
+        });
+
+        message.style.color = "#72ffb0";
+        message.innerText =
+            "Account created successfully! Please login.";
+
+        form.reset();
+
+    } catch (error) {
+
+        message.style.color = "#ff5c75";
+
+        if (error.code === "auth/email-already-in-use") {
+            message.innerText = "This email is already registered.";
+        } else if (error.code === "auth/weak-password") {
+            message.innerText = "Password must contain at least 6 characters.";
+        } else if (error.code === "auth/invalid-email") {
+            message.innerText = "Please enter a valid email address.";
+        } else {
+            message.innerText = "Registration failed: " + error.message;
+        }
+
+    } finally {
+        registerBtn.disabled = false;
+        registerBtn.innerText = "✨ Create Account";
+    }
 
 });
 
 </script>
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyA9t1A_sXK_x9jjDYBgvcQaOjLC0Q8OlsY",
-  authDomain: "moviemate-5f187.firebaseapp.com",
-  projectId: "moviemate-5f187",
-  storageBucket: "moviemate-5f187.firebasestorage.app",
-  messagingSenderId: "146371180623",
-  appId: "1:146371180623:web:82578e3dcfb04ebadf123a",
-  measurementId: "G-N1SQ7DTQL0"
-};
+
 </body>
 </html>
